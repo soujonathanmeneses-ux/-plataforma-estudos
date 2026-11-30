@@ -389,6 +389,11 @@ tr.total td { font-weight: 700; background: var(--surface-2); }
 .qitem .sol { margin-top: 12px; padding: 14px 16px; border-radius: var(--r-sm); background: var(--surface-2); border-left: 3px solid var(--acc); font-size: 15px; line-height: 1.7; }
 .qitem .ans { margin-top: 10px; display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 9px; background: var(--ok-bg); color: var(--ok); font-weight: 650; font-size: 14.5px; }
 
+/* ---------- vídeo de resolução ---------- */
+.video-card { padding: 10px; margin-bottom: 18px; max-width: 960px; }
+.video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; }
+.video-card p { padding: 10px 6px 4px; }
+
 /* ---------- ferramentas ---------- */
 .tool { padding: 20px; border: 1px solid var(--acc-line); }
 .tool h3 { font-size: 17px; display: flex; gap: 10px; align-items: center; margin-bottom: 4px; }
