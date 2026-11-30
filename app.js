@@ -341,13 +341,13 @@
      ========================================================= */
   function viewExercicios(m) {
     var h = '<div class="view c-' + m.cor + '">' + head(m, "exercicios");
-    ["Professor", "Extra"].forEach(function (o) {
+    ["Video", "Professor", "Extra"].forEach(function (o) {
       var xs = (m.exercicios || []).filter(function (x) { return x.origem === o; });
       if (!xs.length) return;
-      h += '<div class="group-label">' + (o === "Professor" ? "Do material da aula" : "Extras para treinar") + "</div><div class=\"ex-list\">";
+      h += '<div class="group-label">' + (o === "Video" ? "Com vídeo de resolução narrado" : o === "Professor" ? "Do material da aula" : "Extras para treinar") + "</div><div class=\"ex-list\">";
       h += xs.map(function (x) {
         var info = x.tipo === "contabil" ? x.fatos.length + " fatos · razonetes, balancete" + (temResultado(x) ? ", resultado" : "") + " e balanço" : x.itens.length + " questões resolvidas";
-        return '<a class="card ex-item" href="#/m/' + m.id + "/ex/" + x.id + '"><div class="row"><span class="chip ' + (o === "Extra" ? "acc" : "") + '">' + (o === "Extra" ? "Extra" : "Aula") + "</span>" + (x.periodo ? '<span class="chip">' + esc(x.periodo) + "</span>" : "") + "</div><h4>" + esc(x.titulo) + '</h4><p class="small muted">' + info + "</p></a>";
+        return '<a class="card ex-item" href="#/m/' + m.id + "/ex/" + x.id + '"><div class="row"><span class="chip ' + (o === "Professor" ? "" : "acc") + '">' + (o === "Video" ? "▶ Vídeo narrado" : o === "Extra" ? "Extra" : "Aula") + "</span>" + (x.periodo ? '<span class="chip">' + esc(x.periodo) + "</span>" : "") + "</div><h4>" + esc(x.titulo) + '</h4><p class="small muted">' + info + "</p></a>";
       }).join("") + "</div>";
     });
     return h + "</div>";
@@ -356,8 +356,9 @@
   function viewExercicio(m, x) {
     var h = '<div class="view c-' + m.cor + '">';
     h += '<div class="crumbs"><a href="#/">Início</a>' + I.chev + '<a href="#/m/' + m.id + '">' + esc(m.curto) + "</a>" + I.chev + '<a href="#/m/' + m.id + '/exercicios">Exercícios</a>' + I.chev + "<span>" + esc(x.titulo) + "</span></div>";
-    h += '<div class="page-head"><div><span class="eyebrow">' + (x.origem === "Extra" ? "Exercício extra" : "Exercício da aula") + "</span><h1>" + esc(x.titulo) + "</h1>" + (x.intro ? '<p class="sub">' + md(x.intro) + "</p>" : x.periodo ? '<p class="sub">Fatos contábeis de ' + esc(x.periodo.toLowerCase()) + "</p>" : "") + "</div></div>";
+    h += '<div class="page-head"><div><span class="eyebrow">' + (x.origem === "Video" ? "Exercício com vídeo" : x.origem === "Extra" ? "Exercício extra" : "Exercício da aula") + "</span><h1>" + esc(x.titulo) + "</h1>" + (x.intro ? '<p class="sub">' + md(x.intro) + "</p>" : x.periodo ? '<p class="sub">Fatos contábeis de ' + esc(x.periodo.toLowerCase()) + "</p>" : "") + "</div></div>";
     if (x.tipo === "contabil") { h += '<div id="exHost"></div></div>'; return { html: h, after: function () { mountContabil(document.getElementById("exHost"), x); } }; }
+    if (x.video) h += '<div class="card video-card"><video controls preload="metadata" playsinline src="' + esc(x.video) + '#t=1.2"></video><p class="small muted">Resolução narrada passo a passo. Dica: pause no início e tente resolver antes de assistir.</p></div>';
     if (x.tabela) h += '<div style="margin-bottom:16px">' + tabela(x.tabela) + "</div>";
     h += '<div class="row" style="margin-bottom:12px"><span class="spacer"></span><button class="btn sm" id="openAll" type="button">' + I.eye + "Mostrar todas as resoluções</button></div>";
     h += x.itens.map(function (it, k) {
