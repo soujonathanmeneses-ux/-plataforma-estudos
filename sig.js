@@ -10,6 +10,7 @@ window.MATERIAS.push({
   cor: "indigo",
   descricao: "Bancos de dados, BI, Data Warehouse, SAD, LGPD e indicadores financeiros de TI.",
   grupos: [
+    { id: "s0", nome: "Simulado · os 10 tópicos do professor" },
     { id: "s1", nome: "Sessão I · Arquitetura e Modelagem de Banco de Dados" },
     { id: "s2", nome: "Sessão II · Engenharia de Dados, BI e Repositórios" },
     { id: "s3", nome: "Sessão III · Sistemas de Apoio à Decisão" },
@@ -27,6 +28,59 @@ window.MATERIAS.push({
     ]
   },
   temas: [
+    /* ---------------- SIMULADO ---------------- */
+    {
+      id: "t0", num: 0, grupo: "s0",
+      titulo: "Roteiro do simulado",
+      sub: "Os 10 tópicos que o professor avisou que vão cair",
+      frase: "Cai **pelo menos uma questão de cada um destes 10 tópicos**. Use esta página como checklist: leia o essencial, faça o teste e volte ao tema quando errar.",
+      tabela: {
+        titulo: "Os 10 tópicos e onde estudar",
+        cols: ["Tópico do professor", "O essencial", "Estude em"],
+        rows: [
+          ["1. Comandos SQL (DDL, DML, DQL)", "**SELECT = DQL** (consulta) · **INSERT, UPDATE, DELETE = DML** · **CREATE, DROP = DDL** (estruturas)", "Tema 2"],
+          ["2. Propriedades ACID", "**A**tomicidade (tudo ou nada) · **C**onsistência (regras e integridade) · **I**solamento (transações independentes) · **D**urabilidade (persiste após o commit)", "Tema 2"],
+          ["3. Características do DW", "Orientado a **assuntos** · **Integrado** (padronização via ETL) · **Não volátil** (preserva o histórico) · **Variante no tempo** (análise temporal)", "Tema 6"],
+          ["4. Data Mart e fluxo ETL", "Data Mart = repositório **departamental**. **Dependente** (vem do DW) × **Independente** (direto das fontes). ETL = Extração, Transformação (higienização) e Carga", "Temas 7 e 1"],
+          ["5. Tabela Fato × Dimensão", "**Fato**: métricas numéricas + chaves estrangeiras (FK). **Dimensão**: contexto descritivo, atributos qualitativos (Cliente, Tempo, Produto)", "Tema 4"],
+          ["6. Estrela × Floco de Neve", "**Estrela**: dimensões desnormalizadas, menos joins, consulta rápida. **Floco de neve**: dimensões normalizadas em subtabelas, menos redundância, mais joins", "Tema 4"],
+          ["7. NoSQL: escalabilidade e arquitetura", "**Horizontal**: distribui dados em cluster com novos servidores. **Esquema flexível (schema-on-read)**. Diferente da **vertical** (upgrade de uma máquina, típico do SQL)", "Tema 3"],
+          ["8. NoSQL: modelos e aplicações", "**Documentos** – MongoDB – e-commerce · **Chave-valor** – Redis – cache/sessões em RAM · **Colunas amplas** – Cassandra – Big Data · **Grafos** – Neo4j – redes sociais/fraudes", "Tema 3"],
+          ["9. SAD: ferramentas de simulação", "**DDM**: Diálogo, Dados e Modelos. **What-if**: altera a entrada e vê o impacto. **Goal-seeking**: cálculo reverso a partir da meta", "Tema 9"],
+          ["10. Data Lake × DW × SAD", "**Lake**: dados brutos massivos sem esquema prévio. **DW**: integrados, limpos e estruturados. **SAD**: ferramenta consultiva, **não substitui o gestor**", "Temas 5, 6 e 9"]
+        ]
+      },
+      atencao: [
+        "**SELECT é DQL** no resumo do professor (alguns livros dizem DML — na prova, siga o professor).",
+        "Estrela = **desnormalizada** e rápida; floco de neve = **normalizada** e com mais joins.",
+        "Horizontal = **mais servidores** (NoSQL); vertical = **máquina mais forte** (SQL).",
+        "Goal-seeking é o **cálculo reverso**: parte da meta e descobre a entrada.",
+        "SAD **apoia**, não decide: é consultivo."
+      ],
+      flash: [
+        ["SELECT, INSERT e CREATE: qual a categoria de cada um?", "SELECT = DQL · INSERT = DML · CREATE = DDL."],
+        ["ACID em uma linha", "Atomicidade (tudo ou nada), Consistência (integridade), Isolamento (independentes), Durabilidade (persiste após commit)."],
+        ["4 características do DW", "Orientado a assuntos, integrado, não volátil e variante no tempo."],
+        ["Data Mart dependente × independente", "Dependente vem do DW central; independente extrai direto das fontes primárias."],
+        ["Estrela × floco de neve", "Estrela: desnormalizada, menos joins. Floco: normalizada em subtabelas, mais joins."],
+        ["Redis é qual modelo NoSQL e serve para quê?", "Chave-valor, em RAM: cache e sessões."],
+        ["Goal-seeking", "Busca de metas: cálculo reverso a partir do resultado desejado."],
+        ["Data Lake × DW × SAD", "Lake: bruto, sem esquema prévio. DW: integrado e limpo. SAD: consultivo, não substitui o gestor."]
+      ],
+      quiz: [
+        { q: "(Tópico 1) Qual alternativa classifica corretamente os comandos SQL?", o: ["SELECT = DDL; CREATE = DML", "SELECT = DQL; INSERT = DML; DROP = DDL", "INSERT = DQL; DELETE = DDL", "UPDATE = DDL; CREATE = DQL"], c: 1, e: "SELECT consulta (DQL); INSERT/UPDATE/DELETE manipulam registros (DML); CREATE/DROP criam e excluem estruturas (DDL)." },
+        { q: "(Tópico 2) Numa transferência, o débito ocorreu mas o sistema caiu antes do crédito, e nada foi gravado. Qual propriedade ACID agiu?", o: ["Atomicidade", "Isolamento", "Durabilidade", "Consistência"], c: 0, e: "Atomicidade: tudo ou nada." },
+        { q: "(Tópico 3) A característica do DW que garante que o histórico seja preservado, sem alterações, é:", o: ["Integrado", "Não volátil", "Orientado a assuntos", "Variante no tempo"], c: 1, e: "Não volátil: os dados não são alterados nem apagados." },
+        { q: "(Tópico 4) Um Data Mart de Marketing alimentado diretamente pelo DW central é:", o: ["Independente", "Dependente", "Um Data Lake", "Um cubo OLTP"], c: 1, e: "Dependente = recebe os dados do DW." },
+        { q: "(Tópico 4) Em qual etapa do ETL ocorre a higienização dos dados?", o: ["Extração", "Transformação", "Carga", "Consulta"], c: 1, e: "Transformação = limpeza e padronização." },
+        { q: "(Tópico 5) “Quantidade vendida” e “valor total” ficam na:", o: ["Tabela Dimensão Produto", "Tabela Fato", "Dimensão Tempo", "Dimensão Cliente"], c: 1, e: "Métricas numéricas ficam na fato, junto das FKs." },
+        { q: "(Tópico 6) O esquema que normaliza as dimensões em subtabelas, evitando redundância mas exigindo mais joins, é o:", o: ["Estrela", "Floco de neve", "Relacional OLTP", "Chave-valor"], c: 1, e: "Snowflake (floco de neve)." },
+        { q: "(Tópico 7) Uma empresa adiciona novos servidores ao cluster para suportar mais acessos. Isso é escalabilidade:", o: ["Vertical", "Horizontal", "Diagonal", "Relacional"], c: 1, e: "Horizontal = mais máquinas. Vertical = upgrade de uma máquina." },
+        { q: "(Tópico 8) Um e-commerce com produtos de atributos muito variados guardados em JSON usaria preferencialmente:", o: ["Redis (chave-valor)", "MongoDB (documentos)", "Neo4j (grafos)", "Cassandra (colunas amplas)"], c: 1, e: "Documentos JSON com estrutura flexível → MongoDB." },
+        { q: "(Tópico 9) “Que volume preciso vender para lucrar R$ 100 mil?” é uma análise de:", o: ["What-if", "Goal-seeking", "Drill-down", "ETL"], c: 1, e: "Cálculo reverso a partir da meta = goal-seeking." },
+        { q: "(Tópico 10) Qual afirmação está correta?", o: ["O SAD substitui o gestor", "O DW guarda dados brutos sem esquema", "O Data Lake guarda dados brutos massivos sem esquema prévio", "O Data Lake só aceita dados estruturados"], c: 2, e: "Lake = bruto sem esquema prévio; DW = integrado e limpo; SAD = consultivo." }
+      ]
+    },
     /* ---------------- TEMA 2 ---------------- */
     {
       id: "t2", num: 2, grupo: "s1",
@@ -43,7 +97,7 @@ window.MATERIAS.push({
         ["Garantir integridade", "Integridade referencial impede, por ex., uma venda para um cliente que não existe."],
         ["Processar transações com segurança", "Propriedades ACID: tudo ou nada, sem corromper os dados."],
         ["Evitar redundância", "Normalização (1FN, 2FN, 3FN) divide os dados para não repetir informação."],
-        ["Consultar com SQL", "DDL cria estruturas (CREATE); DML manipula dados (SELECT, INSERT, UPDATE, DELETE)."]
+        ["Consultar e manipular com SQL", "**DDL** define estruturas (CREATE, DROP, ALTER); **DML** manipula dados (INSERT, UPDATE, DELETE); **DQL** consulta dados (SELECT)."]
       ],
       conceitos: [
         ["Tupla", "Uma linha da tabela = um registro (ex.: um cliente)."],
@@ -55,8 +109,22 @@ window.MATERIAS.push({
         ["Consistência (C)", "A transação leva o banco de um estado válido a outro estado válido."],
         ["Isolamento (I)", "Transações simultâneas não interferem umas nas outras."],
         ["Durabilidade (D)", "Depois de confirmada (commit), a transação não se perde, nem com queda de energia."],
-        ["Normalização", "Processo de organizar tabelas para reduzir redundância e anomalias."]
+        ["Normalização", "Processo de organizar tabelas para reduzir redundância e anomalias."],
+        ["DDL (Data Definition Language)", "Comandos que **criam, alteram ou excluem estruturas**: CREATE, ALTER, DROP."],
+        ["DML (Data Manipulation Language)", "Comandos que **mexem nos registros**: INSERT (inserir), UPDATE (atualizar), DELETE (remover)."],
+        ["DQL (Data Query Language)", "Comando de **consulta**: SELECT."]
       ],
+      extra: {
+        titulo: "Comandos SQL por categoria (cai no simulado)",
+        itens: [
+          "**SELECT** → **DQL**: consulta dados. Ex.: SELECT nome FROM cliente;",
+          "**INSERT** → **DML**: insere registros. Ex.: INSERT INTO cliente VALUES (3, 'Carla');",
+          "**UPDATE** → **DML**: atualiza dados. Ex.: UPDATE cliente SET cidade = 'Suzano' WHERE id = 1;",
+          "**DELETE** → **DML**: remove registros. Ex.: DELETE FROM cliente WHERE id = 2;",
+          "**CREATE / DROP** (e ALTER) → **DDL**: criam e excluem estruturas (tabelas, bancos). Ex.: CREATE TABLE cliente (...);",
+          "Atenção: alguns livros colocam o SELECT dentro da DML. No resumo do professor, **SELECT é DQL** — use essa classificação na prova."
+        ]
+      },
       tabela: {
         titulo: "Exemplo: duas tabelas relacionadas",
         cols: ["Tabela CLIENTE", "Tabela PEDIDO"],
@@ -74,20 +142,27 @@ window.MATERIAS.push({
         "Tupla = linha; atributo = coluna. É a troca mais cobrada.",
         "PK não aceita nulo nem duplicado; FK pode repetir (um cliente tem vários pedidos).",
         "ACID é característica do relacional/OLTP. NoSQL costuma seguir BASE.",
-        "Relacional escala principalmente na **vertical** (máquina mais forte)."
+        "Relacional escala principalmente na **vertical** (máquina mais forte).",
+        "SQL: **SELECT = DQL** · **INSERT, UPDATE, DELETE = DML** · **CREATE, DROP = DDL**."
       ],
       flash: [
         ["O que significa ACID?", "Atomicidade, Consistência, Isolamento e Durabilidade."],
         ["Diferença entre PK e FK", "PK identifica a linha na própria tabela; FK referencia a PK de outra tabela."],
         ["Quem criou o modelo relacional?", "Edgar F. Codd, IBM, 1970."],
         ["O que é integridade referencial?", "Garantia de que toda chave estrangeira aponta para um registro que existe."],
-        ["Banco relacional atende qual tipo de processamento?", "OLTP — transacional, operacional, do dia a dia."]
+        ["Banco relacional atende qual tipo de processamento?", "OLTP — transacional, operacional, do dia a dia."],
+        ["SELECT pertence a qual categoria de SQL?", "DQL — linguagem de consulta."],
+        ["INSERT, UPDATE e DELETE pertencem a…", "DML — manipulação de dados (registros)."],
+        ["CREATE e DROP pertencem a…", "DDL — definição de estruturas."]
       ],
       quiz: [
         { q: "Em um banco relacional, uma linha da tabela é chamada de:", o: ["Atributo", "Tupla", "Esquema", "Índice"], c: 1, e: "Linha = tupla (registro). Coluna = atributo." },
         { q: "Qual propriedade ACID garante que uma transação ocorra por completo ou não ocorra?", o: ["Isolamento", "Durabilidade", "Atomicidade", "Consistência"], c: 2, e: "Atomicidade = tudo ou nada." },
         { q: "Um pedido com id_cliente = 99, sendo que o cliente 99 não existe, viola:", o: ["A normalização", "A integridade referencial", "A durabilidade", "O schema-on-read"], c: 1, e: "A FK precisa apontar para uma PK existente — isso é integridade referencial." },
-        { q: "Qual comando SQL é de consulta?", o: ["CREATE", "SELECT", "DROP", "ALTER"], c: 1, e: "SELECT é DML de consulta. CREATE, DROP e ALTER são DDL." }
+        { q: "Qual comando SQL é de consulta (DQL)?", o: ["CREATE", "SELECT", "DROP", "ALTER"], c: 1, e: "SELECT é DQL (consulta). CREATE, DROP e ALTER são DDL." },
+        { q: "O comando UPDATE pertence a qual categoria?", o: ["DDL", "DQL", "DML", "DCL"], c: 2, e: "UPDATE atualiza registros: é DML, assim como INSERT e DELETE." },
+        { q: "Excluir uma tabela inteira do banco com DROP é um comando de:", o: ["DML", "DDL", "DQL", "ACID"], c: 1, e: "DROP mexe na estrutura, não nos registros → DDL." },
+        { q: "A propriedade ACID que garante que os dados confirmados (commit) não se perdem é a:", o: ["Atomicidade", "Consistência", "Isolamento", "Durabilidade"], c: 3, e: "Durabilidade = persistência depois do commit." }
       ]
     },
 
@@ -104,17 +179,18 @@ window.MATERIAS.push({
       funcoes: [
         ["Escalar horizontalmente", "Adiciona mais servidores (nós) baratos em vez de comprar uma máquina maior."],
         ["Alta disponibilidade", "Dados replicados em vários nós: se um cai, outro responde."],
-        ["Esquema flexível", "Cada registro pode ter campos diferentes — bom para dados semiestruturados."],
+        ["Esquema flexível (schema-on-read)", "Não exige estrutura fixa antes de gravar: cada registro pode ter campos diferentes, e a estrutura é interpretada na leitura."],
         ["Desempenho em grande volume", "Leituras e gravações muito rápidas para milhões de usuários."],
         ["Modelar relações complexas", "Bancos de grafos navegam conexões (redes sociais, fraudes)."]
       ],
       conceitos: [
-        ["Chave-Valor", "Cada dado é um par chave → valor. Ultrarrápido. Ex.: Redis, DynamoDB. Uso: cache, sessão, carrinho."],
-        ["Documentos (JSON)", "Guarda documentos JSON/BSON com estrutura flexível. Ex.: MongoDB. Uso: catálogos, cadastros variados."],
-        ["Grafos", "Nós (entidades) e arestas (relações). Ex.: Neo4j. Uso: redes sociais, recomendação, detecção de fraude."],
-        ["Orientado a Colunas", "Agrupa dados por famílias de colunas. Ex.: Cassandra, HBase. Uso: séries temporais, IoT, logs."],
-        ["Escalabilidade horizontal", "Crescer adicionando máquinas (scale-out)."],
-        ["Escalabilidade vertical", "Crescer turbinando uma única máquina (scale-up) — típico do relacional."],
+        ["Documentos (JSON)", "Guarda documentos JSON/BSON com estrutura flexível. Ex.: **MongoDB**. Uso: **e-commerce** (catálogo de produtos com atributos variados), cadastros."],
+        ["Chave-Valor", "Cada dado é um par chave → valor, guardado em memória (RAM): ultrarrápido. Ex.: **Redis**. Uso: **cache e sessões** de usuário, carrinho."],
+        ["Colunas Amplas (wide-column)", "Agrupa dados por famílias de colunas, distribuídos em vários servidores. Ex.: **Cassandra**, HBase. Uso: **Big Data**, IoT, logs, séries temporais."],
+        ["Grafos", "Nós (entidades) e arestas (relações). Ex.: **Neo4j**. Uso: **redes sociais**, recomendação, **detecção de fraudes**."],
+        ["Escalabilidade horizontal", "Distribuir os dados em um **cluster**, adicionando novos servidores (scale-out)."],
+        ["Escalabilidade vertical", "Fazer **upgrade de uma única máquina** (mais CPU, memória, disco) — típico do SQL relacional."],
+        ["Schema-on-read", "A estrutura é aplicada na leitura, não na gravação. Vale para NoSQL e Data Lake (o relacional e o DW usam schema-on-write)."],
         ["BASE", "Basically Available, Soft state, Eventual consistency."],
         ["Teorema CAP", "Consistência, Disponibilidade e tolerância a Partição: só dá para garantir duas ao mesmo tempo."]
       ],
@@ -135,7 +211,8 @@ window.MATERIAS.push({
       },
       atencao: [
         "NoSQL não significa “sem SQL”, e sim “não apenas SQL”.",
-        "Decore os 4 modelos com um exemplo de cada: Redis, MongoDB, Neo4j, Cassandra.",
+        "Decore os 4 modelos com exemplo e uso: **Documentos – MongoDB – e-commerce**; **Chave-valor – Redis – cache/sessões em RAM**; **Colunas amplas – Cassandra – Big Data**; **Grafos – Neo4j – redes sociais/fraudes**.",
+        "NoSQL tem **esquema flexível (schema-on-read)**.",
         "NoSQL = escalabilidade **horizontal** e alta disponibilidade.",
         "NoSQL não substitui o relacional: eles convivem (persistência poliglota)."
       ],
@@ -150,7 +227,10 @@ window.MATERIAS.push({
         { q: "O MongoDB é um exemplo de banco NoSQL do tipo:", o: ["Grafo", "Chave-valor", "Documento", "Colunar"], c: 2, e: "MongoDB armazena documentos JSON/BSON." },
         { q: "A principal forma de crescimento dos bancos NoSQL é:", o: ["Escalabilidade vertical", "Escalabilidade horizontal", "Normalização", "Indexação"], c: 1, e: "NoSQL distribui os dados em vários nós (scale-out)." },
         { q: "Para identificar redes de fraude entre contas bancárias, o modelo mais indicado é:", o: ["Grafos", "Chave-valor", "Colunar", "Relacional"], c: 0, e: "Grafos modelam relações (arestas) entre entidades (nós)." },
-        { q: "O modelo de consistência típico do NoSQL é:", o: ["ACID", "BASE", "OLAP", "ETL"], c: 1, e: "BASE: basicamente disponível, estado suave, consistência eventual." }
+        { q: "O modelo de consistência típico do NoSQL é:", o: ["ACID", "BASE", "OLAP", "ETL"], c: 1, e: "BASE: basicamente disponível, estado suave, consistência eventual." },
+        { q: "Para guardar sessões de usuário e cache em memória (RAM), o modelo NoSQL mais indicado é:", o: ["Documentos (MongoDB)", "Chave-valor (Redis)", "Grafos (Neo4j)", "Colunas amplas (Cassandra)"], c: 1, e: "Redis é chave-valor em memória: ideal para cache e sessões." },
+        { q: "Cassandra, usado em cenários de Big Data, é um banco NoSQL do tipo:", o: ["Grafo", "Documento", "Colunas amplas", "Relacional"], c: 2, e: "Cassandra é wide-column (colunas amplas)." },
+        { q: "Escalabilidade vertical significa:", o: ["Adicionar servidores ao cluster", "Fazer upgrade de uma única máquina", "Usar schema-on-read", "Replicar dados em grafos"], c: 1, e: "Vertical = máquina mais forte (típico do SQL). Horizontal = mais máquinas (NoSQL)." }
       ]
     },
 
@@ -304,14 +384,13 @@ window.MATERIAS.push({
         ["Data Lakehouse", "Arquitetura que une a flexibilidade do lake com a organização do warehouse."]
       ],
       tabela: {
-        titulo: "Data Lake × Data Warehouse",
-        cols: ["Critério", "Data Lake", "Data Warehouse"],
+        titulo: "Ecossistema analítico: Data Lake × Data Warehouse × SAD",
+        cols: ["Critério", "Data Lake", "Data Warehouse", "SAD"],
         rows: [
-          ["Dados", "Brutos, qualquer formato", "Tratados, estruturados"],
-          ["Esquema", "Schema-on-read", "Schema-on-write"],
-          ["Usuários", "Cientistas de dados", "Gestores e analistas de negócio"],
-          ["Custo de armazenamento", "Baixo", "Mais alto"],
-          ["Processo típico", "ELT", "ETL"]
+          ["O que é", "Repositório de dados **brutos e massivos**", "Repositório de dados **integrados, limpos e estruturados**", "**Ferramenta consultiva** de apoio à decisão"],
+          ["Esquema", "Sem esquema prévio (schema-on-read)", "Schema-on-write (ETL antes)", "Usa dados (muitas vezes do DW) + modelos"],
+          ["Usuários", "Cientistas de dados", "Gestores e analistas", "Gestores (tático e estratégico)"],
+          ["Papel", "Guardar tudo para análises futuras", "Fonte única e confiável da verdade", "Simular cenários (what-if, goal-seeking) — **não substitui o gestor**"]
         ]
       },
       exemplo: {
@@ -322,7 +401,8 @@ window.MATERIAS.push({
         "Lake = **bruto** + **schema-on-read**. DW = **tratado** + **schema-on-write**.",
         "Lake aceita os 3 tipos: estruturado, semi e não estruturado.",
         "Lake sem governança = Data Swamp.",
-        "Público principal do lake: cientistas de dados."
+        "Público principal do lake: cientistas de dados.",
+        "No ecossistema: **Lake = bruto**, **DW = integrado e limpo**, **SAD = consultivo** (apoia, não decide pelo gestor)."
       ],
       flash: [
         ["O que é schema-on-read?", "A estrutura dos dados só é definida no momento da leitura/uso."],
@@ -335,7 +415,8 @@ window.MATERIAS.push({
         { q: "A principal característica do Data Lake é armazenar dados:", o: ["Já agregados", "Em estado bruto", "Somente em tabelas", "Apenas de um departamento"], c: 1, e: "Data Lake guarda o dado original, bruto." },
         { q: "Um arquivo JSON é classificado como dado:", o: ["Estruturado", "Semiestruturado", "Não estruturado", "Dimensional"], c: 1, e: "JSON tem marcação, mas estrutura flexível." },
         { q: "Um Data Lake sem catálogo e sem governança tende a virar um:", o: ["Data Mart", "Data Swamp", "Data Warehouse", "Cubo OLAP"], c: 1, e: "Data Swamp = pântano de dados." },
-        { q: "No Data Lake, a estrutura dos dados é definida:", o: ["Antes da gravação", "Na leitura", "Pelo ETL obrigatório", "Pela ANPD"], c: 1, e: "Schema-on-read." }
+        { q: "No Data Lake, a estrutura dos dados é definida:", o: ["Antes da gravação", "Na leitura", "Pelo ETL obrigatório", "Pela ANPD"], c: 1, e: "Schema-on-read." },
+        { q: "Qual afirmação sobre o ecossistema analítico está correta?", o: ["O SAD substitui o gestor na decisão", "O Data Lake guarda dados brutos sem esquema prévio; o DW guarda dados integrados e limpos", "O DW guarda dados brutos de qualquer formato", "O Data Lake exige ETL antes da carga"], c: 1, e: "Lake = bruto, sem esquema prévio; DW = integrado e limpo; SAD = consultivo." }
       ]
     },
 
@@ -358,9 +439,9 @@ window.MATERIAS.push({
       ],
       conceitos: [
         ["Orientado a assuntos", "Organizado por temas do negócio (vendas, clientes, finanças), não por sistema ou processo."],
-        ["Integrado", "Dados de várias fontes padronizados (mesmos códigos, unidades e formatos)."],
-        ["Não volátil", "Os dados são carregados e consultados, mas **não são alterados nem apagados** no dia a dia."],
-        ["Variante no tempo", "Todo dado tem referência temporal; guarda o histórico (fotografias ao longo do tempo)."],
+        ["Integrado", "Dados de várias fontes **padronizados via ETL** (mesmos códigos, unidades e formatos)."],
+        ["Não volátil", "Os dados são carregados e consultados, mas **não são alterados nem apagados**: o histórico é preservado."],
+        ["Variante no tempo", "Todo dado tem referência temporal, permitindo **análise ao longo do tempo** (tendências, comparações)."],
         ["OLTP", "Online Transaction Processing: operacional, muitas transações curtas, dados atuais."],
         ["OLAP", "Online Analytical Processing: analítico, consultas complexas, dados históricos."],
         ["Staging area", "Área intermediária onde os dados são tratados antes da carga no DW."]
