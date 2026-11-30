@@ -301,6 +301,47 @@ window.MATERIAS.push({
       ]
     },
     {
+      id: "academia", tipo: "questoes", origem: "Video", video: "video-academia.mp4",
+      titulo: "Academia FitVida — condicional e independência",
+      intro: "Uma academia acompanhou 500 alunos pelo tipo de plano e por terem renovado ou não a matrícula. Assista à resolução narrada ou tente sozinho primeiro.",
+      tabela: { cols: ["Plano", "Renovou", "Não renovou", "Total"], rows: [["Mensal", "120", "180", "300"], ["Anual", "150", "50", "200"], ["Total", "270", "230", "500"]] },
+      itens: [
+        { q: "a) Qual a probabilidade de um aluno renovar?", r: "Casos favoráveis ÷ casos possíveis: 270 ÷ 500.", resp: "0,54 = 54%" },
+        { q: "b) Qual a probabilidade de renovar, dado que o plano é anual?", r: "“Dado que” restringe o grupo: só a linha do anual. 150 ÷ 200.", resp: "0,75 = 75%" },
+        { q: "c) E dado que o plano é mensal?", r: "Só a linha do mensal: 120 ÷ 300.", resp: "0,40 = 40%" },
+        { q: "d) Os eventos “plano anual” e “renovar” são independentes?", r: "P(anual ∩ renovar) = 150 ÷ 500 = 0,30.\nP(anual) × P(renovar) = 0,40 × 0,54 = 0,216.\nComo 0,30 ≠ 0,216, **não são independentes**: o tipo de plano muda a chance de renovar.", resp: "Dependentes" },
+        { q: "e) Qual a probabilidade de ser do plano anual OU renovar?", r: "União: 0,40 + 0,54 − 0,30.", resp: "0,64 = 64%" },
+        { q: "Leitura gerencial", r: "No anual, 75% renovam; no mensal, só 40%. Vale oferecer vantagens para levar alunos do mensal para o anual.", resp: "Incentivar o plano anual" }
+      ]
+    },
+    {
+      id: "transportadoras", tipo: "questoes", origem: "Video", video: "video-transportadoras.mp4",
+      titulo: "Loja Entrega Já — independentes e probabilidade total",
+      intro: "Duas transportadoras independentes: A entrega no prazo com 0,92 e B com 0,85. 70% dos pedidos vão pela A e 30% pela B.",
+      tabela: { cols: ["Transportadora", "No prazo", "Atrasa", "% dos pedidos"], rows: [["A", "0,92", "0,08", "70%"], ["B", "0,85", "0,15", "30%"]] },
+      itens: [
+        { q: "a) Probabilidade de as duas entregarem no prazo.", r: "Independentes → multiplica: 0,92 × 0,85.", resp: "0,782 ≈ 78,2%" },
+        { q: "b) Probabilidade de pelo menos uma atrasar.", r: "É o contrário de “as duas no prazo”: 1 − 0,782.", resp: "0,218 ≈ 21,8%" },
+        { q: "c) Probabilidade de pelo menos uma entregar no prazo.", r: "O contrário é “as duas atrasarem”: 0,08 × 0,15 = 0,012.\n1 − 0,012 = 0,988.", resp: "0,988 ≈ 98,8%" },
+        { q: "d) Probabilidade de um pedido qualquer atrasar.", r: "Probabilidade total (média ponderada): 0,70 × 0,08 + 0,30 × 0,15 = 0,056 + 0,045.", resp: "0,101 ≈ 10,1%" },
+        { q: "Leitura gerencial", r: "A transportadora B leva só 30% dos pedidos, mas gera 0,045 de 0,101 — quase metade dos atrasos. Renegociar prazo com a B ou passar mais pedidos para a A reduz os atrasos.", resp: "Rever a transportadora B" }
+      ]
+    },
+    {
+      id: "atendimento", tipo: "questoes", origem: "Video", video: "video-assimetria.mp4",
+      titulo: "Tempo de atendimento — assimetria",
+      intro: "Uma central mediu o tempo de atendimento (em minutos) de 40 ligações. Calcule média, mediana, moda, desvio padrão, os coeficientes de Pearson e classifique.",
+      tabela: { cols: ["Classe (min)", "fᵢ", "xᵢ", "fᵢ·xᵢ", "Fᵢ"], rows: [["0 ⊢ 4", "6", "2", "12", "6"], ["4 ⊢ 8", "14", "6", "84", "20"], ["8 ⊢ 12", "10", "10", "100", "30"], ["12 ⊢ 16", "6", "14", "84", "36"], ["16 ⊢ 20", "4", "18", "72", "40"], ["Total", "40", "", "352", ""]] },
+      itens: [
+        { q: "a) Média", r: "Σfᵢ·xᵢ ÷ n = 352 ÷ 40.", resp: "8,8 min" },
+        { q: "b) Mediana", r: "n/2 = 20 → classe 4 ⊢ 8 (Fant = 6, f = 14, h = 4).\nMd = 4 + [(20 − 6) ÷ 14] × 4 = 4 + 4.", resp: "8,0 min" },
+        { q: "c) Moda (Czuber)", r: "Classe modal 4 ⊢ 8. Δ₁ = 14 − 6 = 8; Δ₂ = 14 − 10 = 4.\nMo = 4 + [8 ÷ (8 + 4)] × 4.", resp: "6,67 min" },
+        { q: "d) Desvio padrão", r: "Σfᵢ(xᵢ − x̄)² = 277,44 + 109,76 + 14,40 + 162,24 + 338,56 = 902,4.\nσ² = 902,4 ÷ 40 = 22,56 → σ = √22,56.", resp: "4,75 min" },
+        { q: "e) Coeficientes de Pearson", r: "A₁ = (8,8 − 6,67) ÷ 4,75 ≈ 0,45.\nA₂ = 3 × (8,8 − 8,0) ÷ 4,75 ≈ 0,51.", resp: "A₁ ≈ 0,45 · A₂ ≈ 0,51" },
+        { q: "f) Classificação", r: "Mo (6,67) < Md (8,0) < x̄ (8,8) e coeficientes positivos entre 0,15 e 1.\n**Leitura:** a maioria das ligações é rápida, mas algumas demoram bem mais e puxam a média para cima.", resp: "Assimetria positiva moderada" }
+      ]
+    },
+    {
       id: "extras-prob", tipo: "questoes", origem: "Extra",
       titulo: "Exercícios extras no estilo da professora",
       intro: "Novos problemas aplicados à gestão, com resolução e leitura gerencial.",
