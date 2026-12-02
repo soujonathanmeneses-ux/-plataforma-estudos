@@ -172,6 +172,8 @@
     var body = "";
 
     body += '<div class="oneliner"><span class="eyebrow">Em uma frase</span>' + md(t.frase) + "</div>";
+    if (t.video) { secs.push(["video", "Vídeo rápido"]); body += sec("video", I.eye, "Vídeo rápido", '<div class="card video-card"><video controls preload="metadata" playsinline src="' + esc(t.video) + '#t=1.2"></video><p class="small muted">Explicação narrada do tema em cerca de 1 minuto.</p></div>'); }
+    if (t.mente) { secs.push(["mapa", "Mapa mental"]); body += sec("mapa", I.grid, "Mapa mental", mindMap(t.mente)); }
 
     if (t.resumo) { secs.push(["resumo", "Entenda"]); body += sec("resumo", I.book, "Entenda", '<div class="prose">' + t.resumo.map(function (p) { return "<p>" + md(p) + "</p>"; }).join("") + "</div>"); }
     if (t.funcoes) { secs.push(["funcoes", "Principais funções"]); body += sec("funcoes", I.list, "Principais funções", '<div class="fn-grid">' + t.funcoes.map(function (f, i) { return '<div class="fn"><b><i>' + (i + 1) + "</i>" + md(f[0]) + "</b><p>" + md(f[1]) + "</p></div>"; }).join("") + "</div>"); }
@@ -205,8 +207,9 @@
       document.getElementById("markBtn").addEventListener("click", function () {
         var k = temaKey(m, t); if (state.lidos[k]) delete state.lidos[k]; else state.lidos[k] = true; save(); route();
       });
-      if (t.quiz && t.quiz.length) mountQuiz(document.getElementById("quizHost"), t.quiz.map(function (q) { return Object.assign({ from: "" }, q); }), m.id + "/" + t.id, true);
+      if (t.quiz && t.quiz.length) mountQuiz(document.getElementById("quizHost"), t.quiz.map(function (q) { return Object.assign({ from: "", mid: m.id }, q); }), m.id + "/" + t.id, true);
       if (t.ferramenta && TOOLS[t.ferramenta]) TOOLS[t.ferramenta](document.getElementById("toolHost"));
+      if (t.mente) wireMind();
       wireToc();
     } };
 
@@ -217,6 +220,33 @@
     return '<div class="tbl-wrap"><table><thead><tr>' + tb.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       tb.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + md(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
   }
+
+  /* ---------- mapa mental ---------- */
+  var MM_CORES = ["#6366f1", "#10b981", "#f59e0b", "#ef4444", "#06b6d4", "#a855f7"];
+  function mindMap(mm) {
+    return '<div class="card mm"><svg class="mm-lines" aria-hidden="true"></svg><div class="mm-root"><span>' + md(mm.centro) + '</span></div><div class="mm-branches">' +
+      mm.ramos.map(function (r, i) {
+        var c = MM_CORES[i % MM_CORES.length];
+        return '<div class="mm-branch" style="--mm:' + c + '"><div class="mm-node">' + md(r[0]) + '</div><div class="mm-leaves">' + r[1].map(function (f) { return '<span class="mm-leaf">' + md(f) + "</span>"; }).join("") + "</div></div>";
+      }).join("") + "</div></div>";
+  }
+  function drawMind() {
+    [].forEach.call(document.querySelectorAll(".mm"), function (mm) {
+      var svg = mm.querySelector(".mm-lines"), root = mm.querySelector(".mm-root"), box = mm.getBoundingClientRect();
+      if (!svg || !root) return;
+      if (getComputedStyle(svg).display === "none") { svg.innerHTML = ""; return; }
+      svg.setAttribute("width", box.width); svg.setAttribute("height", box.height); svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
+      var rb = root.getBoundingClientRect(), x1 = rb.right - box.left, y1 = rb.top + rb.height / 2 - box.top, d = "";
+      [].forEach.call(mm.querySelectorAll(".mm-branch"), function (br) {
+        var n = br.querySelector(".mm-node").getBoundingClientRect(), x2 = n.left - box.left, y2 = n.top + n.height / 2 - box.top, mx = (x1 + x2) / 2;
+        var col = br.style.getPropertyValue("--mm");
+        d += '<path d="M' + x1 + "," + y1 + " C" + mx + "," + y1 + " " + mx + "," + y2 + " " + x2 + "," + y2 + '" stroke="' + col + '" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".75"/>';
+      });
+      svg.innerHTML = d;
+    });
+  }
+  function wireMind() { drawMind(); setTimeout(drawMind, 300); if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawMind); }
+  window.addEventListener("resize", function () { if (document.querySelector(".mm")) drawMind(); });
 
   function wireToc() {
     var links = [].slice.call(document.querySelectorAll(".toc a[data-goto]"));
@@ -256,7 +286,7 @@
         var kk = +b.getAttribute("data-k"); b.disabled = true;
         if (kk === q.c) b.classList.add("right"); else if (kk === k) b.classList.add("wrong");
       });
-      host.querySelector("#fb").innerHTML = '<div class="feedback ' + (ok ? "ok" : "no") + '"><b>' + (ok ? "Isso aí!" : "Quase — a correta é a " + "ABCDE"[q.c] + ".") + "</b>" + md(q.e || "") + "</div>" +
+      host.querySelector("#fb").innerHTML = '<div class="feedback ' + (ok ? "ok" : "no") + '"><b>' + (ok ? "Isso aí!" : "Quase — a correta é a " + "ABCDE"[q.c] + ".") + "</b>" + md(q.e || "") + (q.ref && q.mid ? ' <a class="fb-link" href="#/m/' + q.mid + "/t/" + q.ref + '">Rever o tema →</a>' : "") + "</div>" +
         '<div class="row" style="margin-top:14px"><span class="spacer"></span><button class="btn primary" type="button" id="nextQ">' + (i + 1 < order.length ? "Próxima" : "Ver resultado") + I.arrow + "</button></div>";
       var nb = host.querySelector("#nextQ"); nb.addEventListener("click", function () { i++; draw(); }); nb.focus({ preventScroll: true });
     }
@@ -272,7 +302,7 @@
 
   function viewQuiz(m) {
     var qs = [];
-    m.temas.forEach(function (t) { (t.quiz || []).forEach(function (q) { qs.push(Object.assign({ from: "Tema " + t.num + " · " + t.titulo }, q)); }); });
+    m.temas.forEach(function (t) { (t.quiz || []).forEach(function (q) { qs.push(Object.assign({ from: (t.num ? "Tema " + t.num + " · " : "") + t.titulo, mid: m.id }, q)); }); });
     var h = '<div class="view c-' + m.cor + '">' + head(m, "quiz") +
       '<p class="muted" style="margin-bottom:16px">' + qs.length + " questões de todos os temas, em ordem aleatória. Cada resposta mostra a explicação.</p>" +
       '<div id="quizHost"></div></div>';
