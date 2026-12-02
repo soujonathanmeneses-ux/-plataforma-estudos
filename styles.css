@@ -394,6 +394,23 @@ tr.total td { font-weight: 700; background: var(--surface-2); }
 .video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; }
 .video-card p { padding: 10px 6px 4px; }
 
+/* ---------- mapa mental ---------- */
+.mm { position: relative; display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 56px; align-items: center; padding: 26px; overflow: hidden; }
+.mm-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.mm-root { position: relative; z-index: 1; display: grid; place-items: center; text-align: center; padding: 22px 18px; border-radius: 22px; background: linear-gradient(145deg, var(--acc-soft), transparent 90%), var(--surface-solid); border: 1.5px solid var(--acc-line); font: 800 19px/1.25 var(--f-head); color: var(--acc-ink); box-shadow: var(--shadow); }
+.mm-branches { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; }
+.mm-branch { display: grid; grid-template-columns: minmax(130px, 190px) 1fr; gap: 12px; align-items: center; }
+.mm-node { padding: 10px 14px; border-radius: 14px; font: 700 14.5px/1.3 var(--f-body); color: var(--text); background: color-mix(in srgb, var(--mm) 16%, var(--surface-solid)); border: 1.5px solid color-mix(in srgb, var(--mm) 55%, transparent); }
+.mm-leaves { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 12px; border-left: 2px solid color-mix(in srgb, var(--mm) 45%, transparent); }
+.mm-leaf { padding: 5px 10px; border-radius: 999px; font-size: 13.5px; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); }
+.fb-link { display: inline-block; margin-left: 6px; font-weight: 600; color: var(--acc-ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .mm { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
+  .mm-lines { display: none; }
+  .mm-branches { padding-left: 14px; border-left: 2px dashed var(--acc-line); }
+  .mm-branch { grid-template-columns: 1fr; gap: 8px; }
+}
+
 /* ---------- ferramentas ---------- */
 .tool { padding: 20px; border: 1px solid var(--acc-line); }
 .tool h3 { font-size: 17px; display: flex; gap: 10px; align-items: center; margin-bottom: 4px; }
