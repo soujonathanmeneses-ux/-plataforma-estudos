@@ -185,6 +185,7 @@
       body += sec(id, I.bulb, x.titulo, '<div class="callout"><ul>' + x.itens.map(function (i) { return "<li>" + md(i) + "</li>"; }).join("") + "</ul></div>");
     });
     if (t.exemplo) { secs.push(["exemplo", "Exemplo"]); body += sec("exemplo", I.eye, t.exemplo.titulo, '<div class="callout example"><p>' + md(t.exemplo.texto) + "</p></div>"); }
+    if (t.balancetes) t.balancetes.forEach(function (b, k) { var id = "bal" + k; secs.push([id, b.curto || b.titulo]); body += sec(id, I.table, b.titulo, balanceteModelo(b, k)); });
     if (t.ferramenta) { secs.push(["ferramenta", "Pratique"]); body += sec("ferramenta", I.calc, "Pratique", '<div id="toolHost"></div>'); }
     if (t.atencao) { secs.push(["atencao", "Cai na prova"]); body += sec("atencao", I.alert, "Cai na prova", '<div class="callout warn"><h3>' + I.alert + 'Atenção a estes pontos</h3><ul>' + t.atencao.map(function (a) { return "<li>" + md(a) + "</li>"; }).join("") + "</ul></div>"); }
     if (t.quiz && t.quiz.length) { secs.push(["teste", "Teste rápido"]); body += sec("teste", I.quiz, "Teste rápido (" + t.quiz.length + " questões)", '<div id="quizHost"></div>'); }
@@ -215,6 +216,44 @@
 
     function sec(id, icon, title, inner) { return '<section id="' + id + '"><h2><span class="ico">' + icon + "</span>" + esc(title) + "</h2>" + inner + "</section>"; }
   }
+
+  /* ---------- balancete modelo da prova: saldo anterior / movimento / saldo atual + balanço ---------- */
+  function balanceteModelo(b, k) {
+    var c = {}, ordem = [];
+    b.contas.forEach(function (x) { c[x[0]] = { g: x[1], ad: x[2] || 0, ac: x[3] || 0, md: 0, mc: 0, mov: [] }; ordem.push(x[0]); });
+    b.fatos.forEach(function (f, i) { f[1].forEach(function (l) { var o = c[l[1]]; if (!o) { o = c[l[1]] = { g: "?", ad: 0, ac: 0, md: 0, mc: 0, mov: [] }; ordem.push(l[1]); } if (l[0] === "D") o.md += l[2]; else o.mc += l[2]; o.mov.push((l[0] === "D" ? "+D " : "+C ") + money(l[2]) + " (" + (i + 1) + ")"); }); });
+    var T = { ad: 0, ac: 0, md: 0, mc: 0, sd: 0, sc: 0 };
+    ordem.forEach(function (n) { var o = c[n]; var d = o.ad + o.md, cr = o.ac + o.mc; o.sd = d > cr ? d - cr : 0; o.sc = cr > d ? cr - d : 0; ["ad", "ac", "md", "mc", "sd", "sc"].forEach(function (f) { T[f] += o[f]; }); });
+    function v(x) { return x ? money(x) : '<span class="muted">—</span>'; }
+    var h = '<div class="balm">';
+    if (b.enunciado) h += '<p class="balm-enun">' + md(b.enunciado) + "</p>";
+    h += '<div class="balm-fatos"><b>Fatos do dia e lançamentos</b><ol>' + b.fatos.map(function (f) { return "<li>" + md(f[0]) + '<span class="balm-lanc">' + f[1].map(function (l) { return '<em class="' + (l[0] === "D" ? "d" : "c") + '">' + l[0] + "</em> " + esc(l[1]) + " " + money(l[2]); }).join(" · ") + "</span></li>"; }).join("") + "</ol></div>";
+    h += '<div class="balm-bar"><b>Balancete de verificação</b><button class="btn sm" type="button" data-balm="' + k + '">Esconder respostas e treinar</button></div>';
+    h += '<div class="tbl-wrap"><table class="balm-t" id="balm' + k + '"><thead><tr><th rowspan="2">Contas</th><th colspan="2" class="grp">Saldo anterior</th><th colspan="2" class="grp">Movimento do dia</th><th colspan="2" class="grp now">Saldo atual</th></tr>' +
+      '<tr><th class="r">Devedor</th><th class="r">Credor</th><th class="r">Débito</th><th class="r">Crédito</th><th class="r now">Devedor</th><th class="r now">Credor</th></tr></thead><tbody>';
+    ordem.forEach(function (n) { var o = c[n]; h += "<tr><td>" + esc(n) + '</td><td class="r">' + v(o.ad) + '</td><td class="r">' + v(o.ac) + '</td><td class="r ans">' + v(o.md) + '</td><td class="r ans">' + v(o.mc) + '</td><td class="r ans now">' + v(o.sd) + '</td><td class="r ans now">' + v(o.sc) + "</td></tr>"; });
+    h += '<tr class="total"><td>Totais</td><td class="r">' + money(T.ad) + '</td><td class="r">' + money(T.ac) + '</td><td class="r ans">' + money(T.md) + '</td><td class="r ans">' + money(T.mc) + '</td><td class="r ans now">' + money(T.sd) + '</td><td class="r ans now">' + money(T.sc) + "</td></tr></tbody></table></div>";
+    h += '<p class="small muted balm-ok">✓ Os três pares batem: ' + money(T.ad) + " = " + money(T.ac) + " · " + money(T.md) + " = " + money(T.mc) + " · " + money(T.sd) + " = " + money(T.sc) + "</p>";
+    h += '<details class="balm-calc"><summary>Ver a conta de cada linha</summary><ul>' + ordem.map(function (n) { var o = c[n]; var d = o.ad + o.md, cr = o.ac + o.mc;
+      return "<li><b>" + esc(n) + "</b>: lado devedor " + money(o.ad) + " + " + money(o.md) + " = " + money(d) + " · lado credor " + money(o.ac) + " + " + money(o.mc) + " = " + money(cr) + " → " + (d === cr ? "<strong>saldo zero</strong>" : "<strong>" + (d > cr ? "devedor" : "credor") + " de " + money(Math.abs(d - cr)) + "</strong>") + "</li>"; }).join("") + "</ul></details>";
+    if (b.balanco !== false) {
+      var A = [], P = [], PL = [], rec = 0, desp = 0;
+      ordem.forEach(function (n) { var o = c[n], s = o.sd - o.sc; if (o.g === "A" && s) A.push([n, s]); else if (o.g === "P" && s) P.push([n, -s]); else if (o.g === "PL" && s) PL.push([n, -s]); else if (o.g === "R") rec += -s; else if (o.g === "D") desp += s; });
+      var res = rec - desp; if (res) PL.push([res > 0 ? "Lucro do período" : "Prejuízo do período", res]);
+      var tA = A.reduce(function (a, x) { return a + x[1]; }, 0), tP = P.reduce(function (a, x) { return a + x[1]; }, 0), tPL = PL.reduce(function (a, x) { return a + x[1]; }, 0);
+      function lin(x) { return '<div class="bp-l"><span>' + esc(x[0]) + '</span><span class="r">' + (x[1] < 0 ? "(" + money(-x[1]) + ")" : money(x[1])) + "</span></div>"; }
+      h += '<div class="balm-bar"><b>Resultado e Balanço Patrimonial</b></div><p class="small muted balm-hint">Monte no papel: apure Receitas − Despesas e coloque o Ativo de um lado e o Passivo + PL (com o lucro) do outro. Depois toque em “Mostrar respostas”.</p>';
+      if (rec || desp) h += '<div class="callout balm-dre">Receitas ' + money(rec) + " − Despesas " + money(desp) + " = <strong>" + (res >= 0 ? "Lucro " : "Prejuízo ") + money(Math.abs(res)) + "</strong>. Receitas e despesas <strong>não entram no balanço</strong>: só o resultado, que vai para o PL.</div>";
+      h += '<div class="bp ans"><div class="bp-c"><h4>Ativo</h4>' + A.map(lin).join("") + '<div class="bp-l tot"><span>Total do Ativo</span><span class="r">' + money(tA) + '</span></div></div><div class="bp-c"><h4>Passivo</h4>' + (P.length ? P.map(lin).join("") : '<div class="bp-l"><span class="muted">sem obrigações</span><span></span></div>') + '<h4>Patrimônio Líquido</h4>' + PL.map(lin).join("") + '<div class="bp-l tot"><span>Total Passivo + PL</span><span class="r">' + money(tP + tPL) + "</span></div></div></div>";
+      h += '<p class="small muted balm-ok">' + (Math.abs(tA - tP - tPL) < .005 ? "✓ Bateu: Ativo " + money(tA) + " = Passivo + PL " + money(tP + tPL) : "⚠ não bateu") + "</p>";
+    }
+    return h + "</div>";
+  }
+  document.addEventListener("click", function (e) {
+    var bt = e.target.closest && e.target.closest("[data-balm]"); if (!bt) return;
+    var box = bt.closest(".balm"); var on = box.classList.toggle("treino");
+    bt.textContent = on ? "Mostrar respostas" : "Esconder respostas e treinar";
+  });
 
   function tabela(tb) {
     return '<div class="tbl-wrap"><table><thead><tr>' + tb.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
