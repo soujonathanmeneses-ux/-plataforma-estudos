@@ -243,7 +243,7 @@
     atencao: [
       "Faça o **Quiz** (aba no topo): ele junta todas as questões no estilo da prova, embaralhadas.",
       "Use os **Flashcards** de “certo ou errado”: cada afirmativa do quiz virou um cartão.",
-      "Na última questão (razonete), siga a ordem: **lançamentos → razonetes → balancete → balanço**. Treine na aba **Exercícios**."
+      "Na última questão (razonete), siga a ordem: **lançamentos → razonetes → balancete → balanço**. Treine no **Tema 11** (balancete com saldo anterior, movimento e saldo atual) e na aba **Exercícios**."
     ],
     flash: CE,
     quiz: []
@@ -509,6 +509,84 @@
     ] }
   };
 
+  var balm = {
+    id: "c-balm", num: 11, grupo: "g2",
+    titulo: "Balancete completo (modelo da prova) e balanço",
+    sub: "Saldo anterior · movimento do dia (débito e crédito) · saldo atual (devedor e credor)",
+    frase: "Cada linha do balancete conta a história de uma conta: **onde ela estava** (saldo anterior), **o que aconteceu hoje** (débitos e créditos do dia) e **onde ela terminou** (saldo atual). Os três pares de colunas **sempre fecham**: total devedor = total credor.",
+    funcoes: [
+      ["Copie o saldo anterior", "Coloque cada valor na coluna do lado em que já estava: Ativo e despesas em **Devedor**; Passivo, PL e receitas em **Credor**. Conta nova no dia fica com “—”."],
+      ["Lance os fatos do dia", "Para cada fato, faça D/C. Depois some, **por conta**, tudo que foi debitado (coluna Débito) e tudo que foi creditado (coluna Crédito). É o que você já fez nos razonetes."],
+      ["Calcule o saldo atual", "**Lado devedor** = saldo anterior devedor + débitos do dia. **Lado credor** = saldo anterior credor + créditos do dia. O maior lado ganha: a diferença vai na coluna desse lado."],
+      ["Confira os três pares", "Some cada coluna. Saldo anterior D = C · Movimento D = C · Saldo atual D = C. Se um par não bate, o erro está naquele pedaço."],
+      ["Apure o resultado", "Receitas − Despesas = lucro (ou prejuízo). Receitas e despesas **não vão** para o balanço."],
+      ["Monte o balanço", "Ativo: contas do Ativo com o saldo atual. Passivo: obrigações. PL: capital **+ lucro** (ou − prejuízo). Total do Ativo = Passivo + PL."]
+    ],
+    formulas: [
+      ["Conta de saldo devedor", "Saldo atual = anterior + débitos − créditos", "Ativo e despesas (natureza devedora)."],
+      ["Conta de saldo credor", "Saldo atual = anterior + créditos − débitos", "Passivo, PL e receitas (natureza credora)."],
+      ["Conferência", "Σ Devedor = Σ Credor", "Vale para o saldo anterior, para o movimento e para o saldo atual."],
+      ["Balanço", "Ativo = Passivo + PL", "PL = Capital + Lucro (ou − Prejuízo)."]
+    ],
+    balancetes: [
+      { curto: "Exemplo 1 · primeiro dia", titulo: "Exemplo 1 · Primeiro dia da empresa (sem saldo anterior)",
+        enunciado: "A empresa começou hoje, então **não há saldo anterior**: toda a coluna fica com “—”. O saldo atual sai só do movimento.",
+        contas: [["Caixa", "A"], ["Bancos", "A"], ["Mercadorias", "A"], ["Fornecedores", "P"], ["Capital Social", "PL"], ["Receita de Serviços", "R"]],
+        fatos: [
+          ["Os sócios integralizam o capital em dinheiro: 20.000.", [["D", "Caixa", 20000], ["C", "Capital Social", 20000]]],
+          ["Depósito do caixa no banco: 12.000.", [["D", "Bancos", 12000], ["C", "Caixa", 12000]]],
+          ["Compra de mercadorias a prazo: 5.000.", [["D", "Mercadorias", 5000], ["C", "Fornecedores", 5000]]],
+          ["Pagamento de metade da dívida aos fornecedores, pelo banco: 2.500.", [["D", "Fornecedores", 2500], ["C", "Bancos", 2500]]],
+          ["Prestação de serviço recebida em dinheiro: 1.200.", [["D", "Caixa", 1200], ["C", "Receita de Serviços", 1200]]]
+        ] },
+      { curto: "Exemplo 2 · com saldo anterior", titulo: "Exemplo 2 · Com saldo anterior (o modelo que mais cai)",
+        enunciado: "A empresa já tinha saldos do dia anterior. Note que **Caixa recebe e paga no mesmo dia**: some todos os débitos e todos os créditos antes de calcular o saldo.",
+        contas: [["Caixa", "A", 10000, 0], ["Bancos", "A", 5000, 0], ["Mercadorias", "A", 8000, 0], ["Móveis e Utensílios", "A", 7000, 0], ["Fornecedores", "P", 0, 6000], ["Capital Social", "PL", 0, 24000], ["Receita de Serviços", "R"], ["Despesa com Aluguel", "D"]],
+        fatos: [
+          ["Prestação de serviço à vista, em dinheiro: 3.000.", [["D", "Caixa", 3000], ["C", "Receita de Serviços", 3000]]],
+          ["Pagamento a fornecedores pelo banco: 2.000.", [["D", "Fornecedores", 2000], ["C", "Bancos", 2000]]],
+          ["Compra de mercadorias a prazo: 4.000.", [["D", "Mercadorias", 4000], ["C", "Fornecedores", 4000]]],
+          ["Pagamento do aluguel em dinheiro: 1.500.", [["D", "Despesa com Aluguel", 1500], ["C", "Caixa", 1500]]],
+          ["Depósito do caixa no banco: 2.500.", [["D", "Bancos", 2500], ["C", "Caixa", 2500]]]
+        ] },
+      { curto: "Exemplo 3 · dia seguinte", titulo: "Exemplo 3 · O dia seguinte (o saldo atual vira saldo anterior)",
+        enunciado: "Continuação do Exemplo 2: o **saldo atual de ontem é o saldo anterior de hoje**. Repare que receitas e despesas continuam acumulando até o fim do período.",
+        contas: [["Caixa", "A", 9000, 0], ["Bancos", "A", 5500, 0], ["Mercadorias", "A", 12000, 0], ["Móveis e Utensílios", "A", 7000, 0], ["Computadores", "A"], ["Fornecedores", "P", 0, 8000], ["Capital Social", "PL", 0, 24000], ["Receita de Serviços", "R", 0, 3000], ["Despesa com Aluguel", "D", 1500, 0], ["Despesa com Salários", "D"]],
+        fatos: [
+          ["Pagamento a fornecedores pelo banco: 5.000.", [["D", "Fornecedores", 5000], ["C", "Bancos", 5000]]],
+          ["Prestação de serviço recebida em dinheiro: 2.000.", [["D", "Caixa", 2000], ["C", "Receita de Serviços", 2000]]],
+          ["Pagamento de salários em dinheiro: 1.800.", [["D", "Despesa com Salários", 1800], ["C", "Caixa", 1800]]],
+          ["Compra de um computador à vista, em dinheiro: 3.000.", [["D", "Computadores", 3000], ["C", "Caixa", 3000]]],
+          ["Os sócios aumentam o capital com depósito no banco: 6.000.", [["D", "Bancos", 6000], ["C", "Capital Social", 6000]]]
+        ] }
+    ],
+    atencao: [
+      "Use **“Esconder respostas e treinar”** em cada exemplo: faça no papel e depois compare.",
+      "Conta que **não teve movimento** no dia: o saldo atual é **igual** ao anterior.",
+      "Conta que **não existia** ontem (ex.: despesa nova): saldo anterior “—”, e o saldo atual sai só do movimento.",
+      "Nunca coloque saldo atual dos **dois lados** na mesma linha: ou é devedor, ou é credor (ou zero).",
+      "Os **totais** do movimento sempre batem entre si, porque cada fato tem débito = crédito.",
+      "No balanço, **não** coloque receitas nem despesas: coloque o **lucro** dentro do PL."
+    ],
+    flash: [
+      ["Quais são as colunas do balancete da prova?", "Contas · Saldo anterior (Devedor | Credor) · Movimento do dia (Débito | Crédito) · Saldo atual (Devedor | Credor)."],
+      ["Como calcular o saldo atual de uma conta?", "Lado devedor = anterior D + débitos. Lado credor = anterior C + créditos. O maior lado ganha a diferença."],
+      ["Caixa: anterior D 10.000, débitos 3.000, créditos 4.000. Saldo atual?", "Devedor de 9.000 (13.000 − 4.000)."],
+      ["Fornecedores: anterior C 6.000, débitos 2.000, créditos 4.000. Saldo atual?", "Credor de 8.000 (10.000 − 2.000)."],
+      ["Uma conta sem movimento no dia fica com qual saldo atual?", "O mesmo saldo anterior."],
+      ["O saldo atual de hoje vira o quê amanhã?", "O saldo anterior do dia seguinte."],
+      ["O que conferir nos totais?", "Três pares: anterior D = C, movimento D = C, atual D = C."],
+      ["Receitas e despesas vão para o balanço?", "Não. Só o resultado (lucro ou prejuízo), dentro do PL."]
+    ],
+    quiz: [
+      { q: "No balancete, a conta Caixa tinha saldo anterior devedor de 10.000. No dia teve débitos de 3.000 e créditos de 4.000. O saldo atual é:", o: ["Devedor de 9.000", "Credor de 9.000", "Devedor de 17.000", "Devedor de 11.000", "Credor de 1.000"], c: 0, e: "Lado devedor: 10.000 + 3.000 = 13.000. Lado credor: 4.000. Saldo **devedor de 9.000**." },
+      { q: "Fornecedores tinha saldo anterior credor de 6.000. No dia, débitos de 2.000 e créditos de 4.000. O saldo atual é:", o: ["Credor de 8.000", "Devedor de 8.000", "Credor de 12.000", "Credor de 4.000", "Devedor de 2.000"], c: 0, e: "Lado credor: 6.000 + 4.000 = 10.000. Lado devedor: 2.000. Saldo **credor de 8.000**." },
+      { q: "Uma conta não teve nenhum débito nem crédito no dia. O saldo atual dela será:", o: ["Igual ao saldo anterior", "Zero", "O dobro do saldo anterior", "Sempre devedor", "Não aparece no balancete"], c: 0, e: "Sem movimento, nada muda: saldo atual = saldo anterior." },
+      { q: "Sobre o balancete com saldo anterior, movimento e saldo atual, assinale a **INCORRETA**:", o: ["O total do movimento devedor é igual ao total do movimento credor.", "O saldo atual de um dia é o saldo anterior do dia seguinte.", "Uma mesma conta pode ter saldo atual devedor e credor ao mesmo tempo.", "Conta nova no dia aparece sem saldo anterior.", "O total do saldo atual devedor é igual ao total credor."], c: 2, e: "Cada conta termina com saldo **ou** devedor **ou** credor (ou zero), nunca os dois." },
+      { q: "No fim do dia: Receita de Serviços com saldo credor de 5.000; Despesa com Aluguel devedor de 1.500; Despesa com Salários devedor de 1.800. Capital Social credor de 30.000. O PL no balanço será:", o: ["31.700", "30.000", "35.000", "26.700", "28.300"], c: 0, e: "Lucro = 5.000 − 3.300 = 1.700. PL = 30.000 + 1.700 = **31.700**." }
+    ]
+  };
+
   /* ---------- reforço dos temas existentes ---------- */
   var byId = {}; M.temas.forEach(function (t) { byId[t.id] = t; });
   var c1 = byId["c1"];
@@ -535,10 +613,10 @@
     ["Fórmulas", ["1ª · 1 D e 1 C", "2ª · 1 D e vários C", "3ª · vários D e 1 C", "4ª · vários D e vários C"]],
     ["Elementos", ["Local e data", "Conta debitada", "Conta creditada", "Histórico", "Valor"]]
   ] }; }
-  var ren = { c3: 9, c4: 10, c5: 11, c6: 12 };
+  var ren = { c3: 9, c4: 10, c5: 12, c6: 13 };
   M.temas.forEach(function (t) { if (ren[t.id]) t.num = ren[t.id]; });
 
-  M.temas = [prova, conceito, origens, contas, fatos, livros, regimes].concat(M.temas);
+  M.temas = [prova, conceito, origens, contas, fatos, livros, regimes, balm].concat(M.temas);
   /* distribui as questões estilo prova em cada tema (o Quiz da matéria junta todas) */
   M.temas.forEach(function (t) { t.quiz = (t.quiz || []).concat(nos(t.id)); });
   M.temas.sort(function (a, b) { return a.num - b.num; });
@@ -550,7 +628,7 @@
       ["2 · Lançamento", "D (para onde foi) / C (de onde veio). Débitos = créditos."],
       ["3 · Razonetes", "Um T por conta: débito à esquerda, crédito à direita. Numere cada valor."],
       ["4 · Saldos", "Some cada lado; o maior lado define o saldo (devedor ou credor)."],
-      ["5 · Balancete", "Liste os saldos: total devedor = total credor."],
+      ["5 · Balancete", "Saldo anterior · movimento do dia · saldo atual. Os três pares fecham (veja o Tema 11)."],
       ["6 · Balanço", "Ativo de um lado; Passivo + PL do outro. Os totais batem."]
     ]
   };
